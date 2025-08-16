@@ -43,8 +43,7 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart " 
-           >
+          <div class="added-to-cart js-added-to-cart-${product.id}" >
             <img src="images/icons/checkmark.png" />
             Added
           </div>
@@ -65,12 +64,12 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
         matchingItem = item;
       }
     });
-    // If the product is already in the cart, increase its quantity
+
     const quantitySelector = document.querySelector(
       `.js-quantity-selector-${productId}`
     );
     const quantity = Number(quantitySelector.value);
-
+    // If the product is already in the cart, increase its quantity
     if (matchingItem) {
       matchingItem.quantity += quantity;
     } else {
@@ -82,7 +81,19 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     let cartQuantity = 0;
     cart.forEach((item) => {
       cartQuantity += item.quantity;
-      document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
     });
+    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+
+    // Store timeout id on the button element to clear previous timeout
+    if (button.addedToCartTimeoutId) {
+      clearTimeout(button.addedToCartTimeoutId);
+    }
+    let addedToCartMessage = document.querySelector(
+      `.js-added-to-cart-${productId}`
+    );
+    addedToCartMessage.classList.add("visible");
+    button.addedToCartTimeoutId = setTimeout(() => {
+      addedToCartMessage.classList.remove("visible");
+    }, 2000);
   });
 });
