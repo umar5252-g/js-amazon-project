@@ -1,14 +1,14 @@
-import { cart, addToCart } from "../data/cart.js";
+import { cart, addToCart, calculateCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
+import { formattingCurrency } from "./utiles/utiles.js";
+
 let productHtml = "";
 
 function updateCartQuantity() {
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
+  const cartQuantity = calculateCartQuantity();
   document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
 }
+
 products.forEach((product) => {
   productHtml += ` <div class="product-container">
           <div class="product-image-container">
@@ -32,8 +32,8 @@ products.forEach((product) => {
             }</div>
           </div>
 
-          <div class="product-price">$${(product.priceCents / 100).toFixed(
-            2
+          <div class="product-price">$${formattingCurrency(
+            product.priceCents
           )}</div>
 
           <div class="product-quantity-container">
@@ -64,6 +64,8 @@ products.forEach((product) => {
         </div>`;
 });
 document.querySelector(".js-products-grid").innerHTML = productHtml;
+
+updateCartQuantity();
 
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
