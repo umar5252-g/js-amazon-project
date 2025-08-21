@@ -17,19 +17,6 @@ function saveToStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-export function callculateCartQuantity() {
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
-  // this selects the return to home link element
-  document.querySelector(
-    ".js-return-to-home-link"
-  ).innerHTML = `${cartQuantity} items`;
-  // this selects the cart quantity element
-  document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
-}
-
 export function addToCart(productId) {
   let matchingItem;
   cart.forEach((cartItem) => {
