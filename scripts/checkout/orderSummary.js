@@ -14,6 +14,7 @@ import {
   deliveryOptions,
   getDeliveryOption,
 } from "../../data/deliveryOptions.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
   let cartSummaryHtml = "";
@@ -133,6 +134,7 @@ export function renderOrderSummary() {
       );
 
       itemContainer.remove();
+      renderPaymentSummary();
       updateCartQuantity();
     });
   });
@@ -190,6 +192,7 @@ export function renderOrderSummary() {
       const { productId, deliveryOptionId } = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 }
