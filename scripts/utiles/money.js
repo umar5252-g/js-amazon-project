@@ -1,5 +1,5 @@
-export function formattingCurrency(productId) {
-  return (productId / 100).toFixed(2);
+export function formattingCurrency(priceCents) {
+  return (Math.round(priceCents) / 100).toFixed(2);
 }
 
 export default formattingCurrency;
