@@ -9,6 +9,7 @@ import { products } from "../../data/products.js";
 import { formattingCurrency } from "../utiles/money.js";
 
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+
 import {
   deliveryOptions,
   getDeliveryOption,
@@ -158,15 +159,9 @@ export function renderOrderSummary() {
       }
       updateQuantity(productId, newQuantity);
 
-      const container = document.querySelector(
-        `.js-cart-item-container-${productId}`
-      );
-      container.classList.remove("is-editing-quantity");
-
-      const quantityLabel = document.querySelector(
-        `.js-quantity-label-${productId}`
-      );
-      quantityLabel.innerHTML = newQuantity;
+      renderCheckoutHeader();
+      renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 
