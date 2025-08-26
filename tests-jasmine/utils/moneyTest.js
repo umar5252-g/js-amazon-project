@@ -1,4 +1,4 @@
-import { formattingCurrency } from "../scripts/utiles/money.js";
+import { formattingCurrency } from "../../scripts/utiles/money.js";
 
 describe("Test Suite for formatting currency", () => {
   it("basic test", () => {
