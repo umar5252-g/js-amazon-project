@@ -1,4 +1,4 @@
-import { formattingCurrency } from "../scripts/utiles/money.js";
+import { formattingCurrency } from "../../scripts/utiles/money.js";
 
 if (formattingCurrency(2095) === "20.95") {
   console.log("passed");
