@@ -5,7 +5,7 @@ function Cart(localStorageKey) {
       this.cartItem = JSON.parse(localStorage.getItem(localStorageKey));
 
       if (!Array.isArray(this.cartItem)) {
-        this.cartItem = [
+        cart.cartItem = [
           {
             productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
             quantity: 2,
@@ -21,13 +21,13 @@ function Cart(localStorageKey) {
     },
 
     saveToStorage() {
-      localStorage.setItem(localStorageKey, JSON.stringify(this.cartItem));
+      localStorage.setItem(localStorageKey, JSON.stringify(cart.cartItem));
     },
 
     addToCart(productId) {
       let matchingItem;
 
-      this.cartItem.forEach((cartItem) => {
+      cart.cartItem.forEach((cartItem) => {
         if (productId === cartItem.productId) {
           matchingItem = cartItem;
         }
