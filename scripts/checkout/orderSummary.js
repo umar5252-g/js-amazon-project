@@ -33,9 +33,8 @@ export function renderOrderSummary() {
     let deliveryOption = getDeliveryOption(deliveryOptionId);
     const dateString = calculateDeliveryDate(deliveryOption);
 
-    cartSummaryHtml += `  <div class="cart-item-container js-cart-item-container-${
-      matchingProduct.id
-    }">
+    cartSummaryHtml += `  <div class="cart-item-container js-cart-item-container
+     js-cart-item-container-${matchingProduct.id}">
     <div class="delivery-date">
       Delivery date: ${dateString}
     </div>
@@ -51,13 +50,14 @@ export function renderOrderSummary() {
         <div class="product-price">
           $${formattingCurrency(matchingProduct.priceCents)}
         </div>
-        <div class="product-quantity">
+        <div class="product-quantity 
+        js-product-quantity-${matchingProduct.id}">
           <span>
             Quantity: <span class="quantity-label js-quantity-label-${
               matchingProduct.id
             }">${cartItem.quantity}</span>
           </span>
-          <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id = ${
+          <span class="update-quantity-link link-primary " data-product-id = ${
             matchingProduct.id
           }>
             Update
@@ -69,9 +69,9 @@ export function renderOrderSummary() {
               data-product-id="${matchingProduct.id}">
               Save
             </span>
-          <span class="delete-quantity-link link-primary js-delete-link"  data-product-id = ${
+          <span class="delete-quantity-link link-primary js-delete-link  js-delete-link-${
             matchingProduct.id
-          }>
+          }"  data-product-id = ${matchingProduct.id}>
             Delete
           </span>
         </div>
