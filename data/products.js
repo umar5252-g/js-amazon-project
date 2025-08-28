@@ -32,6 +32,27 @@ class Product {
   getPrice() {
     return ` ${formattingCurrency(this.priceCents)}`;
   }
+  extraInfoHtml() {
+    return "";
+  }
+}
+
+class Clothing extends Product {
+  type;
+  sizeChartLink;
+
+  constructor(clothingDetails) {
+    super(clothingDetails);
+    this.type = clothingDetails.type;
+    this.sizeChartLink = clothingDetails.sizeChartLink;
+  }
+
+  extraInfoHtml() {
+    // super.extraInfoHtml();
+    return `<div>
+    <a href ="clothing-size-chart.png" target="_blank" >View Size Chart</a>
+    </div>`;
+  }
 }
 
 export const products = [
@@ -506,5 +527,8 @@ export const products = [
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
 ].map((productDetails) => {
+  if (productDetails.type === "clothing") {
+    return new Clothing(productDetails);
+  }
   return new Product(productDetails);
 });
