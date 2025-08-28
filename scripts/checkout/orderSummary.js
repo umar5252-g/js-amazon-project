@@ -16,7 +16,7 @@ import {
   calculateDeliveryDate,
 } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
-import { renderCheckoutHeader } from "./checkOutHeader.js";
+import { renderCheckoutHeader } from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
   let cartSummaryHtml = "";
@@ -48,7 +48,7 @@ export function renderOrderSummary() {
           ${matchingProduct.name}
         </div>
         <div class="product-price js-product-price-${matchingProduct.id}">
-          $${formattingCurrency(matchingProduct.priceCents)}
+          $${matchingProduct.getPrice()}
         </div>
         <div class="product-quantity 
         js-product-quantity-${matchingProduct.id}">
@@ -57,7 +57,7 @@ export function renderOrderSummary() {
               matchingProduct.id
             }">${cartItem.quantity}</span>
           </span>
-          <span class="update-quantity-link link-primary " data-product-id = ${
+          <span class="update-quantity-link link-primary js-update-quantity-link" data-product-id = ${
             matchingProduct.id
           }>
             Update
