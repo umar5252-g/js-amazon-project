@@ -532,3 +532,20 @@ export const products = [
   }
   return new Product(productDetails);
 });
+
+function logThis() {
+  console.log(this);
+}
+
+logThis.call("hello");
+
+const object3 = {
+  method() {
+    console.log(this);
+    [1, 2, 3].forEach(() => {
+      console.log(this);
+    });
+  },
+};
+
+object3.method();
