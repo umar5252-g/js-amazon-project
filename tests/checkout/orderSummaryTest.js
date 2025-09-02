@@ -48,7 +48,7 @@ describe("Test suite renderOrderSummary", () => {
 
     expect(
       document.querySelector(`.js-product-price-${productId1}`).innerText
-    ).toEqual("$10.90");
+    ).toEqual("$ 10.90");
   });
 
   it("check Update cart Item ", () => {
