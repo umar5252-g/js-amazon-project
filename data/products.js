@@ -97,11 +97,9 @@ export function loadProductsFetch() {
       });
       console.log("load products");
     });
+
   return promise;
 }
-// loadProductsFetch().then(() => {
-//   console.log("next step");
-// });
 
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
@@ -117,6 +115,10 @@ export function loadProducts(fun) {
       return new Product(productDetails);
     });
     fun();
+  });
+
+  xhr.addEventListener("error", () => {
+    console.log("unexpected error please check your code again ");
   });
 
   xhr.send();
