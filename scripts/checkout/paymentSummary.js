@@ -2,6 +2,7 @@ import { cart } from "../../data/cart.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 import { getProduct } from "../../data/products.js";
 import formattingCurrency from "../utiles/money.js";
+import { addOrders } from "../../data/order.js";
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -55,9 +56,30 @@ export function renderPaymentSummary() {
             )}</div>
           </div>
 
-          <button class="place-order-button button-primary">
+          <button class="place-order-button button-primary js-place-order">
             Place your order
           </button>
   `;
   document.querySelector(".js-payment-summary").innerHTML = paymentSummaryHtml;
+
+  document
+    .querySelector(".js-place-order")
+    .addEventListener("click", async () => {
+      try {
+        const response = await fetch("https://supersimplebackend.dev/orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            cart: cart,
+          }),
+        });
+        const order = await response.json();
+        addOrders(order);
+      } catch (error) {
+        console.log("unexpected error  try again latter");
+      }
+      window.location.href = "orders.html";
+    });
 }

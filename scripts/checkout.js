@@ -15,12 +15,10 @@ async function loadPage() {
     const value = await new Promise((resolve, reject) => {
       // throw "error2";
       loadCart(() => {
-        reject("error3");
         resolve();
       });
     });
   } catch (error) {
-    console.log(error);
     console.log("unexpected error check your code again");
   }
 
