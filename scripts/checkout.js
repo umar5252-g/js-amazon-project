@@ -10,14 +10,9 @@ import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
   try {
-    // throw "error1";
-    await loadProductsFetch();
-    const value = await new Promise((resolve, reject) => {
-      // throw "error2";
-      loadCart(() => {
-        resolve();
-      });
-    });
+    await Promise.all([loadProductsFetch(), loadCart()]);
+    // await loadProductsFetch();
+    // await loadCart();
   } catch (error) {
     console.log("unexpected error check your code again");
   }

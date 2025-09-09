@@ -93,14 +93,20 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
   saveToStorage();
 }
 
-export function loadCart(fun) {
-  const xhr = new XMLHttpRequest();
-  xhr.open("GET", "https://supersimplebackend.dev/cart");
+// export function loadCart(fun) {
+//   const xhr = new XMLHttpRequest();
+//   xhr.open("GET", "https://supersimplebackend.dev/cart");
 
-  xhr.addEventListener("load", () => {
-    console.log(xhr.response);
-    fun();
-  });
+//   xhr.addEventListener("load", () => {
+//     console.log(xhr.response);
+//     fun();
+//   });
 
-  xhr.send();
+//   xhr.send();
+// }
+
+export async function loadCart() {
+  const response = await fetch("https://supersimplebackend.dev/cart");
+  const data = await response.text();
+  console.log(data);
 }

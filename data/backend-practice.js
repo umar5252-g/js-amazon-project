@@ -5,14 +5,28 @@
 // });
 // xhr.open("GET", "https://supersimplebackend.dev/greeting");
 // xhr.send();
-
 async function LoadBackendDate() {
   try {
-    const response = await fetch("https://amazon.com");
-    const date = await response.text();
-    console.log(date);
+    const response = await fetch("https://supersimplebackend.dev/greeting", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (response.status >= 400) {
+      throw response;
+    }
+
+    const text = await response.json();
+    console.log(text);
   } catch (error) {
-    console.log("your request was blocked by the backend");
+    if (error.status == 400) {
+      const errorMessage = await error.json();
+      console.log(errorMessage);
+    } else {
+      console.log("network problem please try again later");
+    }
   }
 }
 
