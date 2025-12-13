@@ -1,7 +1,7 @@
 AMAZON JAVASCRIPT PROJECT 
 
 This is a JavaScript-based Amazon clone project that I completed to practice and strengthen my core JavaScript skills.
-I worked on this project for 2 weeks, focusing mainly on functionality, logic, testing, and asynchronous programming.
+I worked on this project focusing mainly on functionality, logic, testing, and asynchronous programming.
 The HTML and CSS boilerplate were downloaded, but all JavaScript functionality was written by me.
 
 FEATURES :
